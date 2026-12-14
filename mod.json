@@ -1,0 +1,15 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091"
+	},
+	"id": "lilnibblit.sum_attempts",
+	"name": "Sum Attempts",
+	"version": "v1.0.2",
+	"developer": "lilnibblit",
+	"description": "Port of the sum attempts mod by matcool",
+	"tags": ["interface"],
+	"repository": "https://github.com/lilnibblit/sum-attempts"
+}
