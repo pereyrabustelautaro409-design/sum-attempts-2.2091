@@ -6,9 +6,10 @@ using namespace geode::prelude;
 inline std::pair<int, int> get_attempt_count_for_folder(int folder, CCDictionary* dict) {
     int total = 0;
     int downloaded_total = 0;
-    CCDictElement* value;
-    CCDICT_FOREACH(dict, value) {
-        auto lvl = reinterpret_cast<GJGameLevel*>(value->getObject());
+    if (!dict) return {0, 0};
+    // CCDICT_FOREACH was removed in Geode v5, CCDictionaryExt is the replacement
+    for (auto entry : CCDictionaryExt<std::string_view, GJGameLevel*>(dict)) {
+        GJGameLevel* lvl = entry.second;
         if (lvl && (!folder || lvl->m_levelFolder == folder)) {
             total += lvl->m_attempts;
             if (!lvl->m_levelNotDownloaded) downloaded_total += lvl->m_attempts;
@@ -19,9 +20,9 @@ inline std::pair<int, int> get_attempt_count_for_folder(int folder, CCDictionary
 
 inline std::pair<int, int> get_attempt_count_for_folder(int folder, CCArray* arr) {
     int total = 0;
-    CCObject* value;
-    CCARRAY_FOREACH(arr, value) {
-        auto lvl = reinterpret_cast<GJGameLevel*>(value);
+    if (!arr) return {0, 0};
+    // CCARRAY_FOREACH was removed in Geode v5, CCArrayExt is the replacement
+    for (GJGameLevel* lvl : CCArrayExt<GJGameLevel*>(arr)) {
         if (lvl && (!folder || lvl->m_levelFolder == folder)) {
             total += lvl->m_attempts;
         }
